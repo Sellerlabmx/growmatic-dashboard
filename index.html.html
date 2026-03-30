@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growmatic — Menzerna MX</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%235BC5E8'/></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#09090F;--c1:#111219;--c2:#181A24;--bd:#1E2030;--cy:#5BC5E8;--tl:#2DBAA1;--or:#F7941D;--pr:#8B5CF6;--bl:#00A3E0;--pk:#E84D8A;--lm:#C2E03A;--w:#EFF1F5;--m:#717584;--dm:#2E3040}
+body{background:var(--bg);color:var(--w);font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
+.W{max-width:1120px;margin:0 auto}
+
+/* HEADER */
+.H{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd)}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.dots{display:flex;gap:2px}.dots span{width:10px;height:10px;border-radius:50%}
+.lt{font-size:16px;font-weight:800;letter-spacing:3px;background:linear-gradient(90deg,var(--cy),var(--tl));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ci{display:flex;align-items:center;gap:10px}
+.cn{font-size:13px;font-weight:600}.cs{font-size:9px;color:var(--m)}
+.badge{font-size:8px;font-weight:700;padding:2px 8px;border-radius:8px;background:rgba(139,92,246,.12);color:var(--pr);border:1px solid rgba(139,92,246,.2)}
+.ldot{width:7px;height:7px;border-radius:50%;background:var(--tl);animation:pls 2s infinite}
+@keyframes pls{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* TIME BAR */
+.TB{display:flex;align-items:center;justify-content:space-between;padding:8px 20px;border-bottom:1px solid var(--bd);background:var(--c1)}
+.tbs{display:flex;gap:3px}
+.tb{padding:4px 10px;font-size:10px;cursor:pointer;border:1px solid var(--bd);background:none;color:var(--m);border-radius:5px;font-family:inherit;transition:.15s}
+.tb:hover{border-color:var(--cy);color:var(--w)}.tb.on{background:rgba(91,197,232,.1);border-color:var(--cy);color:var(--cy);font-weight:600}
+#tLbl{font-size:10px;color:var(--m)}
+
+/* NAV */
+.N{display:flex;border-bottom:1px solid var(--bd);padding:0 20px;background:var(--c2);position:sticky;top:0;z-index:10;overflow-x:auto;scrollbar-width:none}
+.N::-webkit-scrollbar{display:none}
+.nb{padding:8px 12px;font-size:11px;cursor:pointer;border:none;background:none;color:var(--m);border-bottom:2px solid transparent;font-family:inherit;white-space:nowrap;transition:.15s}
+.nb:hover{color:var(--w)}.nb.on{color:var(--cy);border-bottom-color:var(--cy);font-weight:600}
+
+/* PAGES */
+.P{padding:16px 20px;display:none}.P.show{display:block}
+.G{display:grid;gap:8px;margin-bottom:10px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:1fr 1fr}
+.K{background:var(--c1);border:1px solid var(--bd);border-radius:8px;padding:12px 10px}
+.kl{font-size:8px;color:var(--m);text-transform:uppercase;letter-spacing:.7px;margin-bottom:2px}
+.kv{font-size:18px;font-weight:700;line-height:1.2}.kc{font-size:8px;margin-top:1px}
+.up{color:var(--tl)}.dn{color:var(--pk)}
+.C{background:var(--c1);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:10px}
+.ct{font-size:9px;color:var(--m);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;font-weight:600}
+
+/* BARS */
+.br{display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.bl{font-size:8px;color:var(--dm);width:18px;text-align:right}
+.btk{flex:1;height:16px;background:rgba(255,255,255,.03);border-radius:2px;position:relative;overflow:hidden}
+.bf{height:100%;border-radius:2px}.bvl{position:absolute;right:4px;top:1px;font-size:8px;color:var(--m)}
+.hbr{display:flex;align-items:center;gap:4px;margin-bottom:3px}
+.hbl{font-size:9px;color:var(--m);width:56px}.hbtk{flex:1;height:4px;background:rgba(255,255,255,.04);border-radius:2px;overflow:hidden}
+.hbf{height:100%;border-radius:2px}.hbv{font-size:9px;color:var(--m);width:20px;text-align:right}
+
+/* PRODUCT ROWS */
+.pr{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.03)}.pr:last-child{border:none}
+.pk{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;flex-shrink:0}
+.pi{flex:1;min-width:0}.pn{font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps{font-size:8px;color:var(--m)}.pt{text-align:right;flex-shrink:0}.pv{font-size:12px;font-weight:600}.pu{font-size:8px;color:var(--m)}
+
+/* TABLE */
+.T{width:100%;border-collapse:collapse;font-size:10px}
+.T th{text-align:right;padding:6px;font-size:8px;color:var(--m);text-transform:uppercase;letter-spacing:.3px;font-weight:600;border-bottom:1px solid var(--bd)}
+.T td{padding:4px 6px;text-align:right;border-bottom:1px solid rgba(255,255,255,.02)}
+.T td:first-child,.T th:first-child{text-align:left}
+.T tr:hover td{background:rgba(255,255,255,.015)}
+.hr{background:rgba(45,186,161,.04)}
+
+/* ALERTS */
+.al{border-left:3px solid;padding:8px 10px;margin-bottom:6px;background:var(--c1);border-radius:0 6px 6px 0}
+.ah{display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.ap{font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:.7px}
+.at{font-size:11px;font-weight:600}.ab{font-size:9px;color:var(--m);line-height:1.4}
+.ai-i{font-size:9px;font-weight:600;color:var(--tl);margin-top:2px}
+
+/* AI BOX */
+.aib{background:linear-gradient(135deg,rgba(91,197,232,.06),rgba(139,92,246,.06));border:1px solid rgba(91,197,232,.1);border-radius:8px;padding:14px;margin-bottom:10px}
+.ait{font-size:11px;font-weight:600;color:var(--cy);margin-bottom:4px}
+.aix{font-size:10px;line-height:1.6;color:#A0A4AC}
+
+/* MAP BARS */
+.mb{display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.mb-n{font-size:8px;width:62px;text-align:right;color:var(--m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mb-b{flex:1;height:14px;background:rgba(255,255,255,.03);border-radius:2px;overflow:hidden}
+.mb-f{height:100%;border-radius:2px}
+.mb-v{font-size:8px;color:var(--m);width:28px;text-align:right}
+
+.pill{display:inline-block;font-size:8px;padding:1px 5px;border-radius:3px;font-weight:600}
+.ft{padding:10px 20px;border-top:1px solid var(--bd);font-size:9px;color:var(--dm);display:flex;justify-content:space-between;margin-top:20px}
+select,input[type=number]{background:var(--c2);border:1px solid var(--bd);color:var(--w);padding:3px 6px;border-radius:4px;font-size:10px;font-family:inherit}
+select:focus,input:focus{outline:none;border-color:var(--cy)}
+@media(max-width:768px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}.H{flex-direction:column;gap:6px}.kv{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="W">
+<div class="H"><div class="logo-wrap"><div class="dots"><span style="background:#5BC5E8"></span><span style="background:#2DBAA1"></span><span style="background:#F7941D"></span><span style="background:#8B5CF6"></span><span style="background:#00A3E0"></span><span style="background:#E84D8A"></span><span style="background:#2DBAA1"></span><span style="background:#C2E03A"></span></div><span class="lt">GROWMATIC</span></div><div class="ci"><div><div class="cn">Menzerna MX <span class="badge">PRO</span></div><div class="cs">Amazon MX · Datos reales via Airbyte → Neon</div></div><div class="ldot"></div></div></div>
+
+<div class="TB"><div class="tbs"><button class="tb" onclick="setT('w')">Semana</button><button class="tb on" onclick="setT('m')">Mes</button><button class="tb" onclick="setT('vm')">vs Mes ant.</button><button class="tb" onclick="setT('y')">Año</button></div><div id="tLbl">Marzo 2026</div></div>
+
+<div class="N"><button class="nb on" onclick="go('ov')">Overview</button><button class="nb" onclick="go('vt')">Ventas</button><button class="nb" onclick="go('geo')">Geografía</button><button class="nb" onclick="go('pd')">Productos</button><button class="nb" onclick="go('ad')">Advertising</button><button class="nb" onclick="go('inv')">Inventario</button><button class="nb" onclick="go('profit')">Rentabilidad</button><button class="nb" onclick="go('ai')">AI Insights</button></div>
+
+<!-- OVERVIEW --><div class="P show" id="p-ov"><div class="G g4"><div class="K"><div class="kl">Revenue periodo</div><div class="kv" style="color:var(--cy)" id="kR">$301,428</div><div class="kc" id="kRc">Marzo 2026</div></div><div class="K"><div class="kl">Revenue YTD 2026</div><div class="kv" style="color:var(--tl)">$794,624</div><div class="kc up">Ene-Mar</div></div><div class="K"><div class="kl">Revenue 6 meses</div><div class="kv">$1,479,924</div><div class="kc">Oct 25 - Mar 26</div></div><div class="K"><div class="kl">Run rate anual</div><div class="kv" style="color:var(--lm)">$2,959,849</div></div></div><div class="G g4"><div class="K"><div class="kl">Unidades periodo</div><div class="kv" id="kU">668</div></div><div class="K"><div class="kl">Ad spend (Marzo)</div><div class="kv" style="color:var(--or)">$23,289</div><div class="kc">ACOS: 16.5%</div></div><div class="K"><div class="kl">Ad sales (Marzo)</div><div class="kv" style="color:var(--tl)">$141,490</div><div class="kc up">ROAS: 6.07 · TACOS: 7.7%</div></div><div class="K"><div class="kl">SKUs sin stock</div><div class="kv" style="color:var(--pk)">4 top</div><div class="kc dn">Incl. SFP 3800</div></div></div><div class="G g2"><div class="C"><div class="ct">Revenue mensual — 6 meses</div><div id="chMo"></div></div><div><div class="C"><div class="ct">Top 5 estados</div><div id="t5g"></div></div><div class="C"><div class="ct">Top 3 campañas ROAS (Menzerna)</div><div id="t3c"></div></div></div></div><div class="C"><div class="ct">Revenue diario — marzo</div><div id="chD"></div></div><div class="al" style="border-color:var(--pk)"><div class="ah"><span class="ap" style="color:var(--pk)">Urgente</span><span class="at">Menzerna SFP 3800 sin stock — $31,845 revenue en riesgo</span></div><div class="ab">Tu 8vo producto más vendido tiene 0 unidades. Enviar restock inmediato.</div></div></div>
+
+<!-- VENTAS --><div class="P" id="p-vt"><div class="G g4"><div class="K"><div class="kl">Revenue 7d</div><div class="kv" style="color:var(--cy)">$57,536</div><div class="kc dn">↓ 8.7%</div></div><div class="K"><div class="kl">Prom diario</div><div class="kv">$8,557</div></div><div class="K"><div class="kl">Mejor día</div><div class="kv" style="color:var(--tl)">Mar 14</div><div class="kc">$18,605 · 34u</div></div><div class="K"><div class="kl">Ticket prom</div><div class="kv">$451</div></div></div><div class="G g2"><div class="C"><div class="ct">Semana actual vs anterior</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:10px"><div style="padding:8px;background:var(--c2);border-radius:4px;border:1px solid rgba(91,197,232,.1)"><div style="color:var(--cy);font-weight:600;margin-bottom:3px">Sem 23-29</div><div>Rev: <b>$57,536</b></div><div>Uds: <b>126</b> · Ticket: <b>$457</b></div><div>Conv: <b>5.28%</b> · BB: <b>93.4%</b></div></div><div style="padding:8px;background:var(--c2);border-radius:4px"><div style="color:var(--m);font-weight:600;margin-bottom:3px">Sem 16-22</div><div>Rev: <b>$63,032</b></div><div>Uds: <b>129</b> · Ticket: <b>$483</b></div><div>Conv: <b>4.31%</b> · BB: <b>92.0%</b></div></div></div></div><div class="C"><div class="ct">Ventas por día de semana</div><div id="dow"></div></div></div><div class="C" style="padding:0;overflow:hidden"><div style="padding:8px 10px;border-bottom:1px solid var(--bd)"><span class="ct" style="margin:0">Detalle diario</span></div><div style="overflow-x:auto;max-height:340px"><table class="T"><thead><tr><th>Fecha</th><th>Revenue</th><th>Uds</th><th>Ticket</th><th>Sessions</th><th>Conv%</th><th>BB%</th></tr></thead><tbody id="tbl1"></tbody></table></div></div></div>
+
+<!-- GEO --><div class="P" id="p-geo"><div class="G g3"><div class="K"><div class="kl">#1</div><div class="kv" style="color:var(--cy)">CDMX</div><div class="kc">500 órd (19%)</div></div><div class="K"><div class="kl">#2</div><div class="kv" style="color:var(--tl)">Jalisco</div><div class="kc">387 órd (15%)</div></div><div class="K"><div class="kl">#3</div><div class="kv" style="color:var(--pr)">Edo. Méx</div><div class="kc">288 órd (11%)</div></div></div><div class="G g2"><div class="C"><div class="ct">Heatmap — órdenes por estado</div><div id="geoM"></div></div><div class="C"><div class="ct">Ranking completo</div><div id="geoR"></div></div></div></div>
+
+<!-- PRODUCTOS --><div class="P" id="p-pd"><div class="G g3"><div class="K"><div class="kl">Producto #1</div><div class="kv" style="color:var(--cy);font-size:13px">TriNova Granite</div><div class="kc">$142,906 · 513u</div></div><div class="K"><div class="kl">Ticket max</div><div class="kv" style="color:var(--or)">$3,634</div><div class="kc">Gtechniq Kit</div></div><div class="K"><div class="kl">SKUs activos</div><div class="kv">137</div></div></div><div class="C"><div class="ct">Top 20 productos — revenue + stock</div><div id="allP"></div></div></div>
+
+<!-- ADS --><div class="P" id="p-ad"><div style="margin-bottom:8px;display:flex;align-items:center;gap:6px"><span class="ct" style="margin:0">Periodo:</span><div class="tbs"><button class="tb adtb" onclick="setAd('semanal')">Semana</button><button class="tb adtb on" onclick="setAd('mensual')">Marzo</button><button class="tb adtb" onclick="setAd('ytd')">YTD 2026</button></div><span style="font-size:9px;color:var(--m);margin-left:8px">Datos verificados vs Amazon Ads Console · Menzerna MX</span></div><div class="G g4"><div class="K"><div class="kl">Ad spend</div><div class="kv" style="color:var(--or)" id="adSpend">$23,289</div></div><div class="K"><div class="kl">Ad sales</div><div class="kv" style="color:var(--tl)" id="adSales">$141,490</div></div><div class="K"><div class="kl">ACOS</div><div class="kv" style="color:var(--lm)" id="adAcos">16.5%</div></div><div class="K"><div class="kl">ROAS</div><div class="kv" style="color:var(--tl)" id="adRoas">6.07</div></div></div><div class="G g4"><div class="K"><div class="kl">Clicks</div><div class="kv" id="adClicks">5,391</div></div><div class="K"><div class="kl">Compras</div><div class="kv" style="color:var(--tl)" id="adOrders">325</div></div><div class="K"><div class="kl">TACOS</div><div class="kv" style="color:var(--cy)" id="adTacos">7.7%</div><div class="kc" id="adTacosD">Spend / Rev total</div></div><div class="K"><div class="kl">CPC promedio</div><div class="kv" id="adCpc">$4.32</div></div></div><div class="C" style="padding:0;overflow:hidden"><div style="padding:8px 10px;border-bottom:1px solid var(--bd)"><span class="ct" style="margin:0">Campañas activas — Menzerna MX</span></div><div style="overflow-x:auto"><table class="T"><thead><tr><th>Campaña</th><th>Budget/d</th><th>Spend</th><th>Clicks</th><th>Sales</th><th>Orders</th><th>ACOS</th><th>ROAS</th></tr></thead><tbody id="cmpT"></tbody></table></div></div><div class="G g2"><div class="C"><div class="ct">Estrellas</div><div class="al" style="border-color:var(--tl)"><div class="ah"><span class="ap" style="color:var(--tl)">ROAS 15.57</span><span class="at">Menzerna AUT</span></div><div class="ab">$4,313→$67,156. ACOS 6.42%. CPC $1.90.</div><div class="ai-i">Incrementar budget — tiene margen enorme</div></div><div class="al" style="border-color:var(--tl)"><div class="ah"><span class="ap" style="color:var(--tl)">ROAS 10.22</span><span class="at">303 MAN</span></div><div class="ab">$1,858→$18,985. ACOS 9.79%.</div><div class="ai-i">Excelente campaña manual de 303</div></div></div><div class="C"><div class="ct">A optimizar / pausar</div><div class="al" style="border-color:var(--pk)"><div class="ah"><span class="ap" style="color:var(--pk)">ACOS 72.4%</span><span class="at">Trinova piel</span></div><div class="ab">$1,401 spend → solo $1,936 sales. Pierde dinero.</div><div class="ai-i">Pausar inmediatamente</div></div><div class="al" style="border-color:var(--pk)"><div class="ah"><span class="ap" style="color:var(--pk)">ACOS 44.5%</span><span class="at">Telas</span></div><div class="ab">$2,779→$6,241. CPC $12.30 muy alto.</div><div class="ai-i">Pausar o reducir bids 50%</div></div></div></div></div>
+
+<!-- INVENTARIO --><div class="P" id="p-inv"><div class="G g4"><div class="K"><div class="kl">SKUs FBA</div><div class="kv">2,405</div></div><div class="K"><div class="kl">Top sellers sin stock</div><div class="kv" style="color:var(--pk)">4</div></div><div class="K"><div class="kl">Health</div><div class="kv" style="color:var(--or)">52/100</div></div><div class="K"><div class="kl">Cobertura meta</div><div class="kv"><select id="invD" onchange="cInv()" style="font-size:14px;font-weight:700;width:55px"><option value="30">30</option><option value="45" selected>45</option><option value="60">60</option><option value="90">90</option></select> días</div></div></div><div class="C" style="padding:0;overflow:hidden"><div style="padding:8px 10px;border-bottom:1px solid var(--bd)"><span class="ct" style="margin:0">Restock calculator — Ventas 180d + Stock actual = Enviar uds</span></div><div style="overflow-x:auto"><table class="T"><thead><tr><th>Producto</th><th>SKU</th><th style="color:var(--cy)">Ventas 180d</th><th>Vel/día</th><th>Stock</th><th>Días inv.</th><th>Status</th><th style="color:var(--cy)">Enviar</th></tr></thead><tbody id="invT"></tbody></table></div></div></div>
+
+<!-- RENTABILIDAD --><div class="P" id="p-profit"><div class="aib"><div class="ait">Rentabilidad por producto</div><div class="aix">Ingresa costo unitario. Calcula: Revenue - COGS - Referral Fee (15%) - FBA (12%) - Ads (aprox. por marca) = Profit</div></div><div class="C" style="padding:0;overflow:hidden"><div style="padding:8px 10px;border-bottom:1px solid var(--bd)"><span class="ct" style="margin:0">P&L por producto — edita costos</span></div><div style="overflow-x:auto"><table class="T"><thead><tr><th>Producto</th><th>Revenue</th><th>Uds</th><th>Costo/ud</th><th>COGS</th><th>Ref 15%</th><th>FBA 12%</th><th>Ads est.</th><th style="color:var(--tl)">Profit</th><th style="color:var(--tl)">Margen</th></tr></thead><tbody id="prfT"></tbody></table></div></div><div id="prfS" class="C" style="margin-top:8px"></div></div>
+
+<!-- AI INSIGHTS --><div class="P" id="p-ai"><div class="aib"><div class="ait">Análisis AI — Menzerna MX · Datos reales filtrados</div><div class="aix"><b style="color:var(--w)">YTD 2026:</b> $794,624 MXN en 3 meses. Marzo es el mes récord con $301K (+35% vs Feb). Run rate $2.96M.<br><br><b style="color:var(--w)">Ads (solo Menzerna):</b> Marzo: Spend $23,289 → Sales $141,490. ACOS <span style="color:var(--tl)">16.5%</span> · ROAS 6.07 · TACOS 7.7%. YTD: Spend $82,703 → Sales $407,390 · ACOS 20.3%.<br><br><b style="color:var(--w)">Inventario crítico:</b> Menzerna SFP 3800 (top 8, $31.8K revenue) tiene 0 stock. También sin stock: 303 Fabric, TriNova Mascotas, 303 Aerospace Galón.<br><br><b style="color:var(--w)">Geografía:</b> CDMX+Jalisco+EdoMex = 45% de ventas. Oportunidad en sureste (Q.Roo, Yucatán).</div></div><div class="ct">Recomendaciones priorizadas</div><div class="al" style="border-color:var(--pk)"><div class="ah"><span class="ap" style="color:var(--pk)">Urgente</span><span class="at">Restock Menzerna SFP 3800 — 0 stock, $31.8K en riesgo</span></div><div class="ab">Top 8 producto. Vel: 0.5/día. Cada día sin stock pierde ~$177 MXN + ranking orgánico.</div><div class="ai-i">Enviar 23 uds para 45 días de cobertura</div></div><div class="al" style="border-color:var(--pk)"><div class="ah"><span class="ap" style="color:var(--pk)">Urgente</span><span class="at">Pausar "Trinova piel" — ACOS 72.4%</span></div><div class="ab">$1,401 spend → $1,936 sales. Después de fees, pierde ~$800.</div><div class="ai-i">Ahorro inmediato: $1,400/periodo</div></div><div class="al" style="border-color:var(--tl)"><div class="ah"><span class="ap" style="color:var(--tl)">Escalar</span><span class="at">Menzerna AUT — ROAS 15.57, ACOS 6.42%</span></div><div class="ab">Budget de $11,500/día pero solo gasta $4,313. El budget está oversized pero la campaña es ultra-eficiente. Posible limitación por keywords o bids — revisar.</div><div class="ai-i">Optimizar bids para gastar más del budget → +$30K potencial</div></div><div class="al" style="border-color:var(--pr)"><div class="ah"><span class="ap" style="color:var(--pr)">Oportunidad</span><span class="at">Gtechniq Crystal Serum — 4 uds en stock, ticket $2,614</span></div><div class="ab">Producto de ultra-alto valor. Con solo 19 uds generó $49,673. Campaña "Gtechniq ceramicos" tiene ACOS 35% — optimizar keywords y aumentar stock.</div><div class="ai-i">Stock + PPC optimizado: +$26K MXN/mes</div></div><div class="al" style="border-color:var(--cy)"><div class="ah"><span class="ap" style="color:var(--cy)">Dato</span><span class="at">28 cuentas de Seller Lab detectadas en Ads</span></div><div class="ab">Tu cuenta de Ads tiene acceso a 28 subcuentas de clientes. Cada una puede tener su propio dashboard de Growmatic — eso es tu producto multi-tenant listo.</div></div></div>
+
+<div class="ft"><span>Growmatic AI · 29/03/2026 · Amazon SP-API + Ads (Menzerna filtered) → Airbyte → Neon</span><span>Powered by Claude AI (Anthropic)</span></div>
+</div>
+
+<script>
+// === DATA ===
+var M=[{d:"01",u:17,r:6418.6,s:498,c:3.41,b:86.26},{d:"02",u:33,r:11929.2,s:451,c:7.32,b:90.92},{d:"03",u:21,r:11774.9,s:424,c:4.95,b:90.16},{d:"04",u:11,r:5861.3,s:464,c:2.37,b:70.55},{d:"05",u:9,r:5544,s:319,c:2.82,b:81.1},{d:"06",u:13,r:6575.4,s:252,c:5.16,b:86.96},{d:"07",u:12,r:7106.52,s:294,c:4.08,b:94.84},{d:"08",u:9,r:4856.26,s:339,c:2.65,b:91.56},{d:"09",u:18,r:10213.26,s:403,c:4.47,b:94.64},{d:"10",u:22,r:8890.96,s:361,c:6.09,b:93.01},{d:"11",u:21,r:9210.18,s:403,c:5.21,b:88.59},{d:"12",u:16,r:8431.4,s:363,c:4.41,b:87.24},{d:"13",u:11,r:4419.46,s:343,c:3.21,b:93.09},{d:"14",u:34,r:18605.28,s:374,c:9.09,b:92.36},{d:"15",u:19,r:7502.22,s:438,c:4.34,b:94.38},{d:"16",u:24,r:11549.78,s:515,c:4.66,b:93.31},{d:"17",u:18,r:8093.79,s:452,c:3.98,b:93.81},{d:"18",u:11,r:5467,s:409,c:2.69,b:90.21},{d:"19",u:25,r:12119.17,s:384,c:6.51,b:90.02},{d:"20",u:14,r:6676.23,s:357,c:3.92,b:88.61},{d:"21",u:19,r:11921.9,s:396,c:4.8,b:93.75},{d:"22",u:18,r:7203.62,s:445,c:4.04,b:92.48},{d:"23",u:18,r:7515.4,s:413,c:4.36,b:95.13},{d:"24",u:24,r:11166.06,s:400,c:6.0,b:91.98},{d:"25",u:23,r:10374.22,s:418,c:5.5,b:94.23},{d:"26",u:20,r:8193.01,s:403,c:4.96,b:91.11},{d:"27",u:20,r:11854.18,s:358,c:5.59,b:94.6},{d:"28",u:15,r:6385.93,s:0,c:0,b:0},{d:"29",u:6,r:2046.8,s:0,c:0,b:0}];
+var MO=[{m:"Oct 25",r:201991,u:440},{m:"Nov 25",r:270494,u:563},{m:"Dic 25",r:212816,u:408},{m:"Ene 26",r:270684,u:550},{m:"Feb 26",r:222512,u:486},{m:"Mar 26",r:301428,u:668}];
+var GEO=[{e:"CDMX",o:500},{e:"Jalisco",o:387},{e:"Edo.Méx",o:288},{e:"N.León",o:238},{e:"Querétaro",o:121},{e:"Q.Roo",o:115},{e:"Guanajuato",o:103},{e:"Yucatán",o:77},{e:"Sonora",o:67},{e:"Veracruz",o:62},{e:"B.C.",o:57},{e:"Puebla",o:57},{e:"Aguascalientes",o:46},{e:"Nayarit",o:45},{e:"B.C.S.",o:44},{e:"Chihuahua",o:41},{e:"Michoacán",o:40},{e:"Sinaloa",o:40},{e:"Coahuila",o:39},{e:"Tamaulipas",o:34}];
+var PR=[{n:"TriNova Granite Sealer",k:"33302",r:142906,u:513,p:278,stk:104,v:2.9,c:"var(--cy)",brand:"trinova"},{n:"TriNova Fabric Guard",k:"33315",r:127484,u:412,p:340,stk:106,v:2.3,c:"var(--tl)",brand:"trinova"},{n:"Gtechniq Crystal Serum 50ml",k:"CSL0.5",r:49673,u:19,p:2614,stk:4,v:0.1,c:"var(--or)",brand:"gtechniq"},{n:"303 Protector UV 10oz",k:"30307",r:41148,u:130,p:329,stk:52,v:0.7,c:"var(--bl)",brand:"303"},{n:"TriNova Granite Cleaner",k:"33507",r:39475,u:128,p:313,stk:46,v:0.7,c:"var(--pr)",brand:"trinova"},{n:"Menzerna One Step 3en1",k:"BC-OSRB",r:34617,u:85,p:412,stk:26,v:0.5,c:"var(--pk)",brand:"menzerna"},{n:"TriNova Leather Cleaner",k:"33508",r:33283,u:112,p:300,stk:18,v:0.6,c:"var(--cy)",brand:"trinova"},{n:"Menzerna SFP 3800",k:"1206",r:31845,u:90,p:366,stk:0,v:0.5,c:"var(--pk)",brand:"menzerna"},{n:"TriNova Spot Remover",k:"33541",r:29563,u:83,p:379,stk:50,v:0.5,c:"var(--tl)",brand:"trinova"},{n:"303 Protector UV 16oz",k:"30308",r:29224,u:87,p:336,stk:25,v:0.5,c:"var(--bl)",brand:"303"},{n:"303 Marine Protector",k:"30305",r:25710,u:81,p:325,stk:10,v:0.5,c:"var(--cy)",brand:"303"},{n:"Gtechniq EXO+CSL Kit",k:"134",r:25436,u:7,p:3634,stk:0,v:0.04,c:"var(--or)",brand:"gtechniq"},{n:"TriNova Fabric Galón",k:"33327",r:25026,u:18,p:1390,stk:5,v:0.1,c:"var(--tl)",brand:"trinova"},{n:"TriNova Stone Galón",k:"33328",r:24461,u:24,p:1064,stk:18,v:0.1,c:"var(--tl)",brand:"trinova"},{n:"Gtechniq CSL 30ml",k:"CSL0.3",r:21701,u:12,p:1808,stk:2,v:0.1,c:"var(--or)",brand:"gtechniq"},{n:"TriNova Pet Stain",k:"33524",r:20174,u:57,p:360,stk:0,v:0.3,c:"var(--tl)",brand:"trinova"},{n:"TriNova Multi Cleaner",k:"33540",r:16899,u:41,p:433,stk:12,v:0.2,c:"var(--tl)",brand:"trinova"},{n:"303 UV Galón",k:"30320",r:15388,u:17,p:905,stk:21,v:0.1,c:"var(--bl)",brand:"303"},{n:"303 Fabric Protector",k:"30605",r:15207,u:27,p:634,stk:0,v:0.2,c:"var(--bl)",brand:"303"},{n:"303 Aerospace Galón",k:"30370",r:15090,u:18,p:838,stk:0,v:0.1,c:"var(--bl)",brand:"303"}];
+// Ads by brand (approx ratio from real campaign data)
+var adRatio={menzerna:0.09,trinova:0.25,"303":0.11,gtechniq:0.36};
+var CC=[{n:"MAN TriNova",b:300,s:12220,cl:1342,im:80645,sl:40699,o:129,a:30.03,ro:3.33},{n:"Auto pro",b:170,s:7852,cl:1081,im:137193,sl:27757,o:51,a:28.29,ro:3.54},{n:"TriNova AUT",b:200,s:6666,cl:1815,im:431811,sl:37625,o:118,a:17.72,ro:5.64},{n:"Menzerna AUT",b:11500,s:4313,cl:2269,im:336927,sl:67156,o:150,a:6.42,ro:15.57},{n:"303 AUT",b:150,s:3005,cl:1401,im:264554,sl:23682,o:59,a:12.69,ro:7.88},{n:"Telas",b:25,s:2779,cl:226,im:14723,sl:6241,o:12,a:44.52,ro:2.25},{n:"Gtechniq ceramicos",b:200,s:2735,cl:503,im:53646,sl:7688,o:3,a:35.57,ro:2.81},{n:"303 MAN",b:150,s:1858,cl:769,im:87283,sl:18985,o:50,a:9.79,ro:10.22},{n:"Menzerna MAN",b:140,s:1704,cl:772,im:182100,sl:5945,o:16,a:28.66,ro:3.49},{n:"Trinova piel",b:55,s:1401,cl:187,im:41099,sl:1936,o:7,a:72.40,ro:1.38}];
+
+// === RENDERS ===
+var mx=Math.max(...M.map(x=>x.r));var ch="";M.forEach(d=>{var p=Math.round(d.r/mx*100);var cl=d.r>10000?"var(--tl)":d.r>7000?"var(--pr)":"var(--dm)";ch+='<div class="br"><span class="bl">'+d.d+'</span><div class="btk"><div class="bf" style="width:'+p+'%;background:'+cl+'"></div><span class="bvl">$'+(d.r/1000).toFixed(1)+'k</span></div></div>';});document.getElementById("chD").innerHTML=ch;
+
+var mmx=Math.max(...MO.map(x=>x.r));var mh="";MO.forEach(d=>{var p=Math.round(d.r/mmx*100);var cl=d.m.includes("26")?"var(--cy)":"var(--pr)";mh+='<div class="br"><span class="bl" style="width:34px;font-size:9px">'+d.m+'</span><div class="btk" style="height:20px"><div class="bf" style="width:'+p+'%;background:'+cl+'"></div><span class="bvl">$'+(d.r/1000).toFixed(0)+'k · '+d.u+'u</span></div></div>';});document.getElementById("chMo").innerHTML=mh;
+
+var cls5=["var(--cy)","var(--tl)","var(--pr)","var(--or)","var(--bl)"];var t5="";GEO.slice(0,5).forEach((g,i)=>{t5+='<div class="pr"><div class="pk" style="background:'+cls5[i]+'20;color:'+cls5[i]+'">'+(i+1)+'</div><div class="pi"><div class="pn">'+g.e+'</div></div><div class="pt"><div class="pv" style="color:'+cls5[i]+'">'+g.o+'</div><div class="pu">órd</div></div></div>';});document.getElementById("t5g").innerHTML=t5;
+
+var t3d=[{n:"Menzerna AUT",ro:15.57,a:6.42},{n:"303 MAN",ro:10.22,a:9.79},{n:"303 AUT",ro:7.88,a:12.69}];var t3="";t3d.forEach((c,i)=>{t3+='<div class="pr"><div class="pk" style="background:var(--tl)20;color:var(--tl)">'+(i+1)+'</div><div class="pi"><div class="pn">'+c.n+'</div><div class="ps">ACOS: '+c.a+'%</div></div><div class="pt"><div class="pv" style="color:var(--tl)">'+c.ro+'x</div><div class="pu">ROAS</div></div></div>';});document.getElementById("t3c").innerHTML=t3;
+
+// Geo
+var gmx=GEO[0].o;var gm="";GEO.forEach(g=>{var p=Math.round(g.o/gmx*100);gm+='<div class="mb"><span class="mb-n">'+g.e+'</span><div class="mb-b"><div class="mb-f" style="width:'+p+'%;background:rgba(91,197,232,'+(0.2+p/140)+')"></div></div><span class="mb-v">'+g.o+'</span></div>';});document.getElementById("geoM").innerHTML=gm;
+var tO=GEO.reduce((s,g)=>s+g.o,0);var gr="";GEO.forEach((g,i)=>{gr+='<div class="mb"><span class="mb-n">'+(i+1)+'. '+g.e+'</span><div class="mb-b"><div class="mb-f" style="width:'+Math.round(g.o/gmx*100)+'%;background:var(--cy);opacity:'+(0.25+g.o/gmx*0.75)+'"></div></div><span class="mb-v">'+Math.round(g.o/tO*100)+'%</span></div>';});document.getElementById("geoR").innerHTML=gr;
+
+// Products
+var ap="";PR.forEach((p,i)=>{var sclr=p.stk===0?"color:var(--pk);font-weight:600":"";ap+='<div class="pr"><div class="pk" style="background:'+p.c+'20;color:'+p.c+'">'+(i+1)+'</div><div class="pi"><div class="pn">'+p.n+'</div><div class="ps">SKU: '+p.k+' · $'+p.p.toLocaleString()+'/ud · <span style="'+sclr+'">Stock: '+p.stk+'</span> · Vel: '+p.v+'/d</div></div><div class="pt"><div class="pv" style="color:'+p.c+'">$'+p.r.toLocaleString()+'</div><div class="pu">'+p.u+' uds</div></div></div>';});document.getElementById("allP").innerHTML=ap;
+
+// Campaigns
+var ct="";CC.forEach(c=>{var acl=c.a<20?"var(--tl)":c.a<35?"var(--or)":"var(--pk)";ct+='<tr><td style="color:var(--w);font-weight:500">'+c.n+'</td><td style="color:var(--m)">$'+c.b.toLocaleString()+'</td><td>$'+c.s.toLocaleString()+'</td><td>'+c.cl.toLocaleString()+'</td><td style="color:var(--tl)">$'+c.sl.toLocaleString()+'</td><td>'+c.o+'</td><td style="color:'+acl+';font-weight:600">'+c.a+'%</td><td style="font-weight:600">'+c.ro+'</td></tr>';});document.getElementById("cmpT").innerHTML=ct;
+
+// DOW
+var dow=[["Lun",22,"var(--tl)"],["Mar",17,"var(--pr)"],["Mié",16,"var(--pr)"],["Jue",21,"var(--tl)"],["Vie",18,"var(--m)"],["Sáb",14,"var(--dm)"],["Dom",14,"var(--dm)"]];var dw="";dow.forEach(d=>{dw+='<div class="hbr"><span class="hbl">'+d[0]+'</span><div class="hbtk" style="height:8px"><div class="hbf" style="width:'+Math.round(d[1]/22*100)+'%;background:'+d[2]+'"></div></div><span class="hbv">'+d[1]+'</span></div>';});document.getElementById("dow").innerHTML=dw;
+
+// Daily table
+var tb="";for(var i=M.length-1;i>=0;i--){var d=M[i];var hi=d.r>10000?' class="hr"':'';tb+='<tr'+hi+'><td style="color:var(--m)">Mar '+d.d+'</td><td style="font-weight:600;color:'+(d.r>10000?'var(--tl)':'var(--w)')+'">$'+d.r.toLocaleString()+'</td><td>'+d.u+'</td><td style="color:var(--m)">$'+Math.round(d.r/d.u)+'</td><td style="color:var(--m)">'+(d.s||"—")+'</td><td style="color:var(--m)">'+(d.c||"—")+'</td><td style="color:var(--m)">'+(d.b||"—")+'</td></tr>';}document.getElementById("tbl1").innerHTML=tb;
+
+// Inventory calc
+function cInv(){var days=parseInt(document.getElementById("invD").value);var h="";PR.forEach(p=>{var dI=p.v>0?Math.round(p.stk/p.v):9999;var need=Math.max(0,Math.ceil(p.v*days-p.stk));var st=p.stk===0?"var(--pk)":dI<14?"var(--or)":dI<30?"var(--m)":"var(--tl)";var sl=p.stk===0?"Sin stock":dI<14?"Bajo":dI<30?"OK":"Sano";h+='<tr><td style="color:var(--w);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+p.n+'</td><td>'+p.k+'</td><td style="color:var(--cy);font-weight:500">'+p.u+'</td><td>'+p.v+'</td><td style="'+(p.stk===0?'color:var(--pk);font-weight:700':'')+'>'+p.stk+'</td><td style="color:'+st+';font-weight:600">'+(p.stk===0?'0':dI)+'d</td><td><span class="pill" style="background:'+st+'15;color:'+st+'">'+sl+'</span></td><td style="color:var(--cy);font-weight:700">'+(need>0?need+' uds':'—')+'</td></tr>';});document.getElementById("invT").innerHTML=h;}
+cInv();
+
+// Profitability
+var defCost=[95,110,850,120,100,180,95,160,110,125,118,1200,380,350,600,110,130,340,200,300];
+function cPrf(){var h="",tR=0,tP=0;PR.forEach((p,i)=>{var el=document.getElementById("pc_"+i);var co=el?parseFloat(el.value)||0:defCost[i]||100;var cogs=co*p.u;var ref=p.r*.15;var fba=p.r*.12;var ar=adRatio[p.brand]||.15;var ads=p.r*ar;var prf=p.r-cogs-ref-fba-ads;var mg=Math.round(prf/p.r*100);var mc=mg>20?"var(--tl)":mg>10?"var(--or)":"var(--pk)";tR+=p.r;tP+=prf;h+='<tr><td style="color:var(--w);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+p.n+'</td><td>$'+p.r.toLocaleString()+'</td><td>'+p.u+'</td><td><input type="number" id="pc_'+i+'" value="'+co+'" style="width:55px" onchange="cPrf()"></td><td style="color:var(--m)">$'+Math.round(cogs).toLocaleString()+'</td><td style="color:var(--m)">$'+Math.round(ref).toLocaleString()+'</td><td style="color:var(--m)">$'+Math.round(fba).toLocaleString()+'</td><td style="color:var(--m)">$'+Math.round(ads).toLocaleString()+'</td><td style="color:'+mc+';font-weight:600">$'+Math.round(prf).toLocaleString()+'</td><td style="color:'+mc+';font-weight:700">'+mg+'%</td></tr>';});document.getElementById("prfT").innerHTML=h;document.getElementById("prfS").innerHTML='<div style="display:flex;gap:16px;font-size:12px"><div><span style="color:var(--m)">Revenue:</span> <b>$'+Math.round(tR).toLocaleString()+'</b></div><div><span style="color:var(--m)">Profit:</span> <b style="color:var(--tl)">$'+Math.round(tP).toLocaleString()+'</b></div><div><span style="color:var(--m)">Margen:</span> <b style="color:var(--tl)">'+Math.round(tP/tR*100)+'%</b></div></div>';}
+cPrf();
+
+// Time selector
+function setT(t){document.querySelectorAll(".tb:not(.adtb)").forEach(x=>x.classList.remove("on"));event.target.classList.add("on");var l=document.getElementById("tLbl"),r=document.getElementById("kR"),u=document.getElementById("kU"),rc=document.getElementById("kRc");if(t==='w'){l.textContent="Mar 23-29, 2026";r.textContent="$57,536";u.textContent="126";rc.innerHTML='<span class="dn">↓ 8.7% vs anterior</span>';}else if(t==='m'){l.textContent="Marzo 2026";r.textContent="$301,428";u.textContent="668";rc.textContent="Marzo 2026";}else if(t==='vm'){l.textContent="Marzo vs Febrero";r.textContent="$301,428";u.textContent="668";rc.innerHTML='<span class="up">↑ 35.5% vs Feb ($222K)</span>';}else{l.textContent="YTD 2026";r.textContent="$794,624";u.textContent="1,704";rc.textContent="Ene-Mar 2026";}}
+
+// Ads time selector
+function setAd(t){document.querySelectorAll(".adtb").forEach(x=>x.classList.remove("on"));event.target.classList.add("on");var s=document.getElementById("adSpend"),sl=document.getElementById("adSales"),ac=document.getElementById("adAcos"),ro=document.getElementById("adRoas"),cl=document.getElementById("adClicks"),od=document.getElementById("adOrders"),tc=document.getElementById("adTacos"),tcd=document.getElementById("adTacosD"),cp=document.getElementById("adCpc");if(t==='semanal'){s.textContent="$5,354";sl.textContent="$29,819";ac.textContent="17.95%";ro.textContent="5.57";cl.textContent="1,226";od.textContent="~75";tc.textContent="9.3%";tcd.textContent="$5,354 / $57,536";cp.textContent="$4.37";}else if(t==='mensual'){s.textContent="$23,289";sl.textContent="$141,490";ac.textContent="16.5%";ro.textContent="6.07";cl.textContent="5,391";od.textContent="325";tc.textContent="7.7%";tcd.textContent="$23,289 / $301,428";cp.textContent="$4.32";}else{s.textContent="$82,703";sl.textContent="$407,390";ac.textContent="20.30%";ro.textContent="4.93";cl.textContent="18,929";od.textContent="~1,200";tc.textContent="10.4%";tcd.textContent="$82,703 / $794,624";cp.textContent="$4.37";}}
+
+// Nav
+function go(t){document.querySelectorAll(".nb").forEach(x=>x.classList.remove("on"));document.querySelectorAll(".P").forEach(x=>x.classList.remove("show"));document.getElementById("p-"+t).classList.add("show");var m={ov:0,vt:1,geo:2,pd:3,ad:4,inv:5,profit:6,ai:7};document.querySelectorAll(".nb")[m[t]].classList.add("on");window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
